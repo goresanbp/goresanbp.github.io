@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bambang Prihandoko</title>
+<style>
+  :root { --latar:#f4f6fb; --kartu:#ffffff; --teks:#1f2433; --redup:#5d6579; --aksen:#2f5bea; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,sans-serif; background:var(--latar); color:var(--teks); line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px; }
+  header { text-align:center; padding:24px 0; }
+  .foto { width:96px; height:96px; border-radius:50%; margin:0 auto 12px; background:var(--aksen); color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700; }
+  h1 { font-size:26px; }
+  h2 { font-size:19px; margin:24px 0 10px; }
+  .redup { color:var(--redup); }
+  .galeri { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .karya { background:var(--kartu); border-radius:14px; height:130px; display:flex; align-items:center; justify-content:center; color:var(--redup); }
+  .karya img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
+  details { background:var(--kartu); border-radius:14px; padding:14px 16px; }
+  summary { cursor:pointer; font-weight:700; }
+  article { border-top:1px solid #e3e7f0; margin-top:12px; padding-top:12px; }
+  article h3 { font-size:16px; }
+  footer { text-align:center; margin-top:32px; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="foto">BP</div>
+    <h1>Bambang Prihandoko</h1>
+    <p class="redup">Hobi desain grafis, desain web, dan membaca</p>
+  </header>
+
+  <h2>Tentang saya</h2>
+  <p>Halo! Ini web pribadi saya, tempat menyimpan karya desain dan catatan.</p>
+
+  <h2>Karya desain</h2>
+  <div class="galeri">
+    <!-- Ganti tulisan dengan gambar, contoh: <img src="banner.jpg" alt="Banner"> -->
+    <div class="karya">Banner</div>
+    <div class="karya">Poster</div>
+  </div>
+
+  <h2>Catatan</h2>
+  <details>
+    <summary>📁 Catatan Kecil</summary>
+
+    <!-- Untuk menambah catatan, salin satu blok <article> lalu ganti isinya -->
+    <article>
+      <h3>Catatan pertama</h3>
+      <p class="redup">26 Desember 2026</p>
+      <p>Hari ini saya mulai membuat web pribadi.</p>
+    </article>
+  </details>
+
+  <footer class="redup">© 2026 Bambang Prihandoko</footer>
+</main>
+</body>
+</html>
