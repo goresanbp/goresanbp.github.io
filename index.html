@@ -120,6 +120,7 @@
   .rail { gap:5px; }
   .rail a { width:36px; height:36px; }
   .rail svg { width:19px; height:19px; }
+  .dasbor > a.kotak { background:var(--kartu); border-radius:18px; padding:14px 6px; text-align:center; font-weight:700; }
 </style>
 </head>
 <body>
@@ -165,7 +166,7 @@
     </div>
   </details>
 
-  <a class="menu radio" href="https://www.radioonline.id/radio/radio-mass-sragen" target="_blank" rel="noopener"><i>📻</i><span>Live Streaming<small>Radio MASS Sragen</small></span>›</a>
+  <a class="menu radio" href="https://www.radioonline.id/" target="_blank" rel="noopener"><i>📻</i><span>Live Streaming<small>radioonline.id</small></span>›</a>
 
   <div class="jam">
     <b id="jam">--.--.--</b>
@@ -221,8 +222,8 @@
         <p>Jadi, sebelum menekan tombol tunda pada alarm, ingatlah: yang kita jaga bukan cuma mesin absen, tetapi juga amanah di hadapan Allah.</p>
       </details>
     </details>
-    <details><summary><b>📖</b>Murottal</summary><p>Segera hadir, insyaallah.</p></details>
-    <details><summary><b>🕌</b>Kajian</summary><p>Segera hadir, insyaallah.</p></details>
+    <a class="kotak" href="https://share.google/bUGZvBhNx4BvSROZ0" target="_blank" rel="noopener"><b>📖</b>Murottal</a>
+    <a class="kotak" href="https://share.google/7RjOqWDrmsBHmOk6c" target="_blank" rel="noopener"><b>🕌</b>Kajian</a>
     <details>
       <summary><b>📿</b>Dzikir &amp; Doa</summary>
       <details class="tulisan">
@@ -304,7 +305,10 @@
     if (hari !== hariJadwal) {
       hariJadwal = hari; jadwal = null;
       el('masehi').textContent = t.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-      el('hijriah').textContent = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' }).format(t);
+      const bulanH = ['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadhan','Syawal','Dzulqaidah','Dzulhijjah'];
+      const hj = {};
+      new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { day:'numeric', month:'numeric', year:'numeric' }).formatToParts(t).forEach(p => hj[p.type] = p.value);
+      el('hijriah').textContent = hj.day + ' ' + bulanH[hj.month - 1] + ' ' + parseInt(hj.year || hj.relatedYear) + ' H';
       const m = mutiara[Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5) % mutiara.length];
       el('isi').textContent = m[0]; el('sumber').textContent = m[1];
       ambilJadwal(t);
@@ -339,7 +343,7 @@
       x.target.classList.remove('sembunyi');
       pengamat.unobserve(x.target);
     }), { threshold:0.1 });
-    document.querySelectorAll('.radio, .jam, .hitung, .sholat, .mutiara, .dasbor > details, .kalender').forEach(k => {
+    document.querySelectorAll('.radio, .jam, .hitung, .sholat, .mutiara, .dasbor > details, .dasbor > a, .kalender').forEach(k => {
       k.classList.add('sembunyi', 'muncul');
       pengamat.observe(k);
     });
