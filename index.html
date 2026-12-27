@@ -5,56 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bambang Prihandoko</title>
 <style>
-  :root { --latar:#f4f6fb; --kartu:#ffffff; --teks:#1f2433; --redup:#5d6579; --aksen:#2f5bea; }
+  :root { --biru:#16355c; --jingga:#f08a24; --teks:#24324a; --redup:#66748b; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:system-ui,sans-serif; background:var(--latar); color:var(--teks); line-height:1.6; }
-  main { max-width:640px; margin:0 auto; padding:24px 16px; }
-  header { text-align:center; padding:24px 0; }
-  .foto { width:96px; height:96px; border-radius:50%; margin:0 auto 12px; background:var(--aksen); color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700; }
-  h1 { font-size:26px; }
-  h2 { font-size:19px; margin:24px 0 10px; }
-  .redup { color:var(--redup); }
-  .galeri { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .karya { background:var(--kartu); border-radius:14px; height:130px; display:flex; align-items:center; justify-content:center; color:var(--redup); }
-  .karya img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
-  details { background:var(--kartu); border-radius:14px; padding:14px 16px; }
+  html { scroll-behavior:smooth; }
+  body { font-family:system-ui,sans-serif; color:var(--teks); line-height:1.6; background:#f6f8fb; }
+  a { text-decoration:none; color:inherit; }
+  nav { position:sticky; top:0; z-index:2; background:#fff; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; padding:12px 18px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  nav strong { color:var(--biru); }
+  nav div { display:flex; gap:14px; font-size:14px; }
+  .banner { position:relative; min-height:380px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:40px 20px 90px; background:linear-gradient(160deg,#0f2747,#1f5f8b 60%,#54a8c7); overflow:hidden; }
+  .banner::before { content:""; position:absolute; width:260px; height:260px; border-radius:50%; background:rgba(240,138,36,.35); top:-80px; right:-70px; }
+  .banner::after { content:""; position:absolute; width:340px; height:340px; border-radius:50%; background:rgba(255,255,255,.08); bottom:-200px; left:-90px; }
+  .banner > * { position:relative; z-index:1; }
+  .banner small { color:#ffd29c; font-weight:700; letter-spacing:2px; }
+  h1 { font-size:30px; line-height:1.25; margin:10px 0; }
+  .tombol { display:inline-block; margin-top:18px; background:var(--jingga); color:#fff; font-weight:700; padding:11px 24px; border-radius:30px; }
+  main { max-width:760px; margin:0 auto; padding:0 16px 30px; }
+  .layanan { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:-50px; position:relative; z-index:1; }
+  .layanan div { background:#fff; border-radius:12px; padding:14px 6px; text-align:center; font-size:13px; font-weight:700; border-bottom:4px solid var(--jingga); box-shadow:0 8px 20px rgba(22,53,92,.15); }
+  .layanan span { display:block; font-size:28px; }
+  section { padding-top:36px; scroll-margin-top:60px; }
+  h2 { text-align:center; color:var(--biru); font-size:22px; }
+  h2::after { content:""; display:block; width:48px; height:4px; background:var(--jingga); margin:6px auto 16px; }
+  .tengah { text-align:center; color:var(--redup); }
+  .galeri { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .karya { height:140px; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-weight:700; background:linear-gradient(145deg,#1f5f8b,#16355c); overflow:hidden; }
+  .karya:nth-child(2), .karya:nth-child(3) { background:linear-gradient(145deg,#f7a64b,#d96f0d); }
+  .karya b { font-size:38px; }
+  .karya img { width:100%; height:100%; object-fit:cover; }
+  details { background:#fff; border-radius:12px; padding:16px 18px; box-shadow:0 8px 20px rgba(22,53,92,.1); }
   summary { cursor:pointer; font-weight:700; }
-  article { border-top:1px solid #e3e7f0; margin-top:12px; padding-top:12px; }
+  article { border-left:4px solid var(--jingga); padding-left:12px; margin-top:16px; }
   article h3 { font-size:16px; }
-  footer { text-align:center; margin-top:32px; font-size:14px; }
+  article .tgl { font-size:13px; color:var(--redup); }
+  footer { background:var(--biru); color:#dbe5f2; text-align:center; padding:24px 16px; font-size:14px; }
 </style>
 </head>
 <body>
+<nav>
+  <strong>Goresan BP</strong>
+  <div><a href="#tentang">Tentang</a><a href="#karya">Karya</a><a href="#catatan">Catatan</a></div>
+</nav>
+
+<header class="banner">
+  <small>SELAMAT DATANG</small>
+  <h1>Bambang Prihandoko</h1>
+  <p>Tempat menyimpan karya desain dan catatan kecil</p>
+  <a class="tombol" href="#karya">Lihat Karya</a>
+</header>
+
 <main>
-  <header>
-    <div class="foto">BP</div>
-    <h1>Bambang Prihandoko</h1>
-    <p class="redup">Hobi desain grafis, desain web, dan membaca</p>
-  </header>
-
-  <h2>Tentang saya</h2>
-  <p>Halo! Ini web pribadi saya, tempat menyimpan karya desain dan catatan.</p>
-
-  <h2>Karya desain</h2>
-  <div class="galeri">
-    <!-- Ganti tulisan dengan gambar, contoh: <img src="banner.jpg" alt="Banner"> -->
-    <div class="karya">Banner</div>
-    <div class="karya">Poster</div>
+  <div class="layanan">
+    <div><span>🎨</span>Desain grafis</div>
+    <div><span>💻</span>Desain web</div>
+    <div><span>📚</span>Membaca</div>
   </div>
 
-  <h2>Catatan</h2>
-  <details>
-    <summary>📁 Catatan Kecil</summary>
+  <section id="tentang">
+    <h2>Tentang saya</h2>
+    <p class="tengah">Halo! Ini web pribadi saya, tempat menyimpan karya desain dan catatan.</p>
+  </section>
 
-    <!-- Untuk menambah catatan, salin satu blok <article> lalu ganti isinya -->
-    <article>
-      <h3>Catatan pertama</h3>
-      <p class="redup">26 Desember 2026</p>
-      <p>Hari ini saya mulai membuat web pribadi.</p>
-    </article>
-  </details>
+  <section id="karya">
+    <h2>Karya desain</h2>
+    <div class="galeri">
+      <!-- Ganti isi kotak dengan gambar, contoh: <img src="banner.jpg" alt="Banner"> -->
+      <div class="karya"><b>🎨</b>Banner</div>
+      <div class="karya"><b>🖼️</b>Poster</div>
+      <div class="karya"><b>💻</b>Web</div>
+      <div class="karya"><b>🎬</b>Video</div>
+    </div>
+  </section>
 
-  <footer class="redup">© 2026 Bambang Prihandoko</footer>
+  <section id="catatan">
+    <h2>Catatan</h2>
+    <details>
+      <summary>📁 Catatan Kecil</summary>
+      <!-- Untuk menambah catatan, salin satu blok <article> lalu ganti isinya -->
+      <article>
+        <h3>Catatan pertama</h3>
+        <p class="tgl">26 Desember 2026</p>
+        <p>Hari ini saya mulai membuat web pribadi.</p>
+      </article>
+    </details>
+  </section>
 </main>
+
+<footer>© 2026 Bambang Prihandoko</footer>
 </body>
 </html>
