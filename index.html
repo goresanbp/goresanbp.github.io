@@ -94,6 +94,22 @@
   .tulisan summary { list-style:revert; display:list-item; text-align:left; font-size:14px; line-height:1.45; }
   .tulisan summary::-webkit-details-marker { display:revert; }
   .dasbor .tulisan p { font-size:15px; text-align:left; color:var(--teks, #1f2a25); margin-top:10px; }
+  .jam, .sholat, .mutiara { border-radius:22px; padding:18px 14px; margin-top:20px; text-align:center; box-shadow:0 8px 18px rgba(16,58,45,.12); }
+  .jam { background:var(--hijau); color:#fff; }
+  .jam b { display:block; font-size:42px; font-variant-numeric:tabular-nums; }
+  .jam span { display:block; font-size:14px; }
+  .sholat { background:var(--kartu); }
+  .sholat h2 { margin:0 0 4px; font-size:19px; }
+  .waktu { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 8px; }
+  .waktu div { background:#e9f3ec; border-radius:14px; padding:8px 2px; font-size:13px; }
+  .waktu b { display:block; font-size:18px; }
+  .waktu .next { background:#e96f4f; color:#fff; }
+  .kecil { font-size:11px; }
+  .mutiara { background:#fde9d9; }
+  .mutiara small { font-weight:700; letter-spacing:1px; color:#b4472b; }
+  .mutiara p { font:18px/1.6 Georgia,serif; margin:10px 0; }
+  .dasbor { grid-template-columns:1fr 1fr; }
+  .dasbor .tulisan p.arab { font-size:23px; line-height:2; text-align:right; }
 </style>
 </head>
 <body>
@@ -137,6 +153,25 @@
 
   <a class="menu radio" href="https://www.radioonline.id/radio/radio-mass-sragen" target="_blank" rel="noopener"><i>📻</i><span>Live Streaming<small>Radio MASS Sragen</small></span>›</a>
 
+  <div class="jam">
+    <b id="jam">--.--.--</b>
+    <span id="masehi"></span>
+    <span id="hijriah"></span>
+  </div>
+
+  <div class="sholat">
+    <h2>Jadwal Sholat Karanganyar</h2>
+    <p id="berikut" class="redup">Memuat jadwal...</p>
+    <div class="waktu" id="waktu"></div>
+    <p class="redup kecil">Metode Kemenag RI, data Aladhan</p>
+  </div>
+
+  <div class="mutiara">
+    <small>AYAT / HADITS HARI INI</small>
+    <p id="isi"></p>
+    <b id="sumber"></b>
+  </div>
+
   <h2>Dashboard</h2>
   <div class="dasbor">
     <details>
@@ -168,6 +203,24 @@
     </details>
     <details><summary><b>📖</b>Murottal</summary><p>Segera hadir, insyaallah.</p></details>
     <details><summary><b>🕌</b>Kajian</summary><p>Segera hadir, insyaallah.</p></details>
+    <details>
+      <summary><b>📿</b>Dzikir &amp; Doa</summary>
+      <details class="tulisan">
+        <summary>Sayyidul Istighfar (pagi dan petang, 1x)</summary>
+        <p class="arab" lang="ar" dir="rtl">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p>
+        <p>HR. Bukhari</p>
+      </details>
+      <details class="tulisan">
+        <summary>Tasbih (pagi dan petang, 100x)</summary>
+        <p class="arab" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+        <p>HR. Muslim</p>
+      </details>
+      <details class="tulisan">
+        <summary>Doa perlindungan (petang)</summary>
+        <p class="arab" lang="ar" dir="rtl">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</p>
+        <p>HR. Muslim</p>
+      </details>
+    </details>
   </div>
 
   <div class="kalender">
@@ -193,6 +246,59 @@
     if (d === kini.getDate()) s.className = 'kini';
     kotak.append(s);
   }
+</script>
+<script>
+  // Jam, tanggal Hijriah, ayat/hadits harian, jadwal sholat
+  const zona = 'Asia/Jakarta';
+  const wib = () => new Date(new Date().toLocaleString('en-US', { timeZone: zona }));
+  const el = id => document.getElementById(id);
+
+  const mutiara = [
+    ['Ingatlah kepada-Ku, niscaya Aku ingat kepada kalian.', 'QS. Al-Baqarah: 152'],
+    ['Sesungguhnya amal itu tergantung niatnya.', 'HR. Bukhari dan Muslim'],
+    ['Sesungguhnya bersama kesulitan ada kemudahan.', 'QS. Asy-Syarh: 6'],
+    ['Siapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam.', 'HR. Bukhari dan Muslim'],
+    ['Hanya dengan mengingat Allah hati menjadi tenteram.', 'QS. Ar-Ra\'d: 28'],
+    ['Sebaik-baik kalian adalah yang belajar Al-Qur\'an dan mengajarkannya.', 'HR. Bukhari'],
+    ['Allah tidak membebani seseorang melainkan sesuai kesanggupannya.', 'QS. Al-Baqarah: 286'],
+    ['Siapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan ke surga.', 'HR. Muslim'],
+    ['Janganlah berputus asa dari rahmat Allah.', 'QS. Az-Zumar: 53'],
+    ['Tidak sempurna iman seseorang sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya.', 'HR. Bukhari dan Muslim']
+  ];
+
+  let jadwal = null, hariJadwal = '';
+  async function ambilJadwal(t) {
+    const tgl = [t.getDate(), t.getMonth() + 1, t.getFullYear()].map(n => String(n).padStart(2, '0')).join('-');
+    try {
+      const r = await fetch('https://api.aladhan.com/v1/timings/' + tgl + '?latitude=-7.5961&longitude=110.9508&method=20&timezonestring=' + zona);
+      const d = (await r.json()).data.timings;
+      jadwal = [['Subuh', d.Fajr], ['Terbit', d.Sunrise], ['Dzuhur', d.Dhuhr], ['Ashar', d.Asr], ['Maghrib', d.Maghrib], ['Isya', d.Isha]].map(x => [x[0], x[1].slice(0, 5)]);
+    } catch (e) {
+      el('berikut').textContent = 'Jadwal gagal dimuat. Periksa internet lalu muat ulang.';
+    }
+  }
+
+  function perbarui() {
+    const t = wib(), hari = t.toDateString();
+    el('jam').textContent = [t.getHours(), t.getMinutes(), t.getSeconds()].map(n => String(n).padStart(2, '0')).join('.');
+    if (hari !== hariJadwal) {
+      hariJadwal = hari; jadwal = null;
+      el('masehi').textContent = t.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+      el('hijriah').textContent = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' }).format(t);
+      const m = mutiara[Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5) % mutiara.length];
+      el('isi').textContent = m[0]; el('sumber').textContent = m[1];
+      ambilJadwal(t);
+    }
+    if (!jadwal) return;
+    const kini = t.getHours() * 3600 + t.getMinutes() * 60 + t.getSeconds();
+    const detik = s => s.split(':')[0] * 3600 + s.split(':')[1] * 60;
+    let n = jadwal.findIndex(x => x[0] !== 'Terbit' && detik(x[1]) > kini);
+    const besok = n < 0; if (besok) n = 0;
+    const sisa = detik(jadwal[n][1]) - kini + (besok ? 86400 : 0);
+    el('berikut').textContent = jadwal[n][0] + ' ' + Math.floor(sisa / 3600) + ' jam ' + Math.floor(sisa % 3600 / 60) + ' menit lagi';
+    el('waktu').innerHTML = jadwal.map((x, i) => '<div' + (i === n ? ' class="next"' : '') + '>' + x[0] + '<b>' + x[1].replace(':', '.') + '</b></div>').join('');
+  }
+  perbarui(); setInterval(perbarui, 1000);
 </script>
 </body>
 </html>
