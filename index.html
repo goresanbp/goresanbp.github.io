@@ -110,11 +110,20 @@
   .mutiara p { font:18px/1.6 Georgia,serif; margin:10px 0; }
   .dasbor { grid-template-columns:1fr 1fr; }
   .dasbor .tulisan p.arab { font-size:23px; line-height:2; text-align:right; }
+  .sapa { text-align:center; margin-top:14px; font-weight:700; color:var(--hijau); }
+  .hitung { border-radius:22px; padding:18px 14px; margin-top:20px; text-align:center; color:#fff; background:linear-gradient(135deg,#143c30,#1f5c49 60%,#e96f4f); }
+  .hitung h2 { margin:0; font-size:19px; }
+  .hitung b { display:block; font-size:30px; margin:4px 0; }
+  .hitung p { font-size:12px; }
+  .sembunyi { opacity:0; transform:translateY(32px); }
+  .muncul { transition:opacity .7s ease, transform .7s ease; }
 </style>
 </head>
 <body>
 <main>
   <p class="merek">Goresan BP</p>
+
+  <p class="sapa" id="sapa">Assalamu'alaikum</p>
 
   <div class="atas">
     <span class="bola" style="width:34px;height:34px;background:#e96f4f;right:12%;top:28px"></span>
@@ -157,6 +166,12 @@
     <b id="jam">--.--.--</b>
     <span id="masehi"></span>
     <span id="hijriah"></span>
+  </div>
+
+  <div class="hitung">
+    <h2>Menuju Ramadhan 1448 H</h2>
+    <b id="sisa"></b>
+    <p>Perkiraan 8 Februari 2027, menunggu sidang isbat</p>
   </div>
 
   <div class="sholat">
@@ -299,6 +314,31 @@
     el('waktu').innerHTML = jadwal.map((x, i) => '<div' + (i === n ? ' class="next"' : '') + '>' + x[0] + '<b>' + x[1].replace(':', '.') + '</b></div>').join('');
   }
   perbarui(); setInterval(perbarui, 1000);
+</script>
+<script>
+  // Sapaan, hitung mundur Ramadhan, dan animasi kartu
+  (function () {
+    function segarkan() {
+      const t = new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Jakarta' }));
+      const j = t.getHours();
+      const waktu = j >= 4 && j < 11 ? 'pagi' : j >= 11 && j < 15 ? 'siang' : j >= 15 && j < 18 ? 'sore' : 'malam';
+      document.getElementById('sapa').textContent = "Assalamu'alaikum, selamat " + waktu;
+      const n = Math.round((Date.UTC(2027, 1, 8) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+      document.getElementById('sisa').textContent = n > 0 ? n + ' hari lagi' : n > -29 ? 'Marhaban ya Ramadhan' : 'Semoga amal kita diterima';
+    }
+    segarkan(); setInterval(segarkan, 60000);
+
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const pengamat = new IntersectionObserver(daftar => daftar.forEach(x => {
+      if (!x.isIntersecting) return;
+      x.target.classList.remove('sembunyi');
+      pengamat.unobserve(x.target);
+    }), { threshold:0.1 });
+    document.querySelectorAll('.radio, .jam, .hitung, .sholat, .mutiara, .dasbor > details, .kalender').forEach(k => {
+      k.classList.add('sembunyi', 'muncul');
+      pengamat.observe(k);
+    });
+  })();
 </script>
 </body>
 </html>
