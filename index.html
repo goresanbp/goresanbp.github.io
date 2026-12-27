@@ -121,10 +121,28 @@
   .rail a { width:36px; height:36px; }
   .rail svg { width:19px; height:19px; }
   .dasbor > a.kotak { background:var(--kartu); border-radius:18px; padding:14px 6px; text-align:center; font-weight:700; }
+  .ramadhan { border-top:1px solid rgba(255,255,255,.25); margin-top:12px; padding-top:10px; }
+  .jam .ramadhan b { font-size:24px; color:#ffb59c; }
+  .ramadhan small { display:block; font-size:11px; opacity:.85; }
+  /* Latar gradasi bergerak pelan */
+  body { background:linear-gradient(135deg,#f4eee4,#cfe8dc,#f9cdb9,#f4eee4,#cfe8dc); background-size:300% 300%; animation:latar 18s ease-in-out infinite alternate; min-height:100vh; }
+  @keyframes latar { from { background-position:0% 0%; } to { background-position:100% 100%; } }
+  @media (prefers-reduced-motion:reduce) { body { animation:none; } }
+  .kiri, .kanan { display:contents; }
+  /* Khusus laptop: dua kolom */
+  @media (min-width:900px) {
+    main { max-width:1040px; display:grid; grid-template-columns:1fr 1fr; column-gap:32px; align-items:start; padding-top:28px; }
+    .kiri, .kanan { display:block; min-width:0; }
+    footer { grid-column:1 / -1; }
+    .kanan .jam { margin-top:0; }
+    .atas { justify-content:center; padding-left:0; }
+    .atas .label { left:calc(50% - 150px); }
+  }
 </style>
 </head>
 <body>
 <main>
+<div class="kiri">
   <p class="merek">Goresan BP</p>
 
   <p class="sapa" id="sapa">Assalamu'alaikum</p>
@@ -168,16 +186,17 @@
 
   <a class="menu radio" href="https://www.radioonline.id/" target="_blank" rel="noopener"><i>📻</i><span>Live Streaming<small>radioonline.id</small></span>›</a>
 
+  </div>
+<div class="kanan">
   <div class="jam">
     <b id="jam">--.--.--</b>
     <span id="masehi"></span>
     <span id="hijriah"></span>
-  </div>
-
-  <div class="hitung">
-    <h2>Menuju Ramadhan 1448 H</h2>
-    <b id="sisa"></b>
-    <p>Perkiraan 8 Februari 2027, menunggu sidang isbat</p>
+    <div class="ramadhan">
+      <span>Ramadhan 1448 H</span>
+      <b id="sisa"></b>
+      <small>Perkiraan 8 Februari 2027, menunggu sidang isbat</small>
+    </div>
   </div>
 
   <div class="sholat">
@@ -248,6 +267,8 @@
     <h2 id="bulan">Kalender</h2>
     <div class="hari"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
     <div class="tanggal" id="tanggal"></div>
+  </div>
+
   </div>
 
   <footer class="redup">© 2026 Bambang Prihandoko</footer>
@@ -343,10 +364,18 @@
       x.target.classList.remove('sembunyi');
       pengamat.unobserve(x.target);
     }), { threshold:0.1 });
-    document.querySelectorAll('.radio, .jam, .hitung, .sholat, .mutiara, .dasbor > details, .dasbor > a, .kalender').forEach(k => {
+    document.querySelectorAll('.radio, .jam, .sholat, .mutiara, .dasbor > details, .dasbor > a, .kalender').forEach(k => {
       k.classList.add('sembunyi', 'muncul');
       pengamat.observe(k);
     });
+  })();
+</script>
+<script>
+  // Di laptop, kalender pindah ke kolom kiri agar seimbang
+  (function () {
+    const lebar = matchMedia('(min-width:900px)'), kalender = document.querySelector('.kalender');
+    const atur = () => document.querySelector(lebar.matches ? '.kiri' : '.kanan').append(kalender);
+    lebar.addEventListener('change', atur); atur();
   })();
 </script>
 </body>
