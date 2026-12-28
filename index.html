@@ -143,12 +143,13 @@
   .keatas.tampil { opacity:1; visibility:visible; }
   @media (min-width:900px) { .bagikan { grid-column:1 / -1; justify-self:center; } }
   .kel { font-size:14px; color:#b4472b; margin:18px 0 0; text-align:left; }
+  .jazakum { text-align:center; margin-top:22px; font:italic 700 17px Georgia,serif; color:var(--hijau); }
+  @media (min-width:900px) { .jazakum { grid-column:1 / -1; } }
 </style>
 </head>
 <body>
 <main>
 <div class="kiri">
-  <p class="merek">Goresan BP</p>
 
   <p class="sapa" id="sapa">Assalamu'alaikum</p>
 
@@ -388,7 +389,9 @@
 
   <button class="bagikan" id="bagikan" type="button">🔗 Bagikan web ini</button>
 
-  <footer class="redup">© 2026 Bambang Prihandoko</footer>
+  <p class="jazakum">Jazākumullāhu khairan atas kunjungannya</p>
+
+  <footer class="redup">© 2026 Bambang Prihandoko<p id="pengunjung" hidden></p></footer>
 </main>
 <script>
   // Kalender bulan berjalan (waktu Indonesia Barat)
@@ -512,6 +515,18 @@
     addEventListener('scroll', () => a.classList.toggle('tampil', scrollY > 400), { passive:true });
     a.addEventListener('click', () => scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   })();
+</script>
+<!-- Penghitung pengunjung GoatCounter -->
+<script data-goatcounter="https://goresanbp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  fetch('https://goresanbp.goatcounter.com/counter/TOTAL.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      const p = document.getElementById('pengunjung');
+      p.textContent = '👁️ ' + d.count + ' kunjungan';
+      p.hidden = false;
+    })
+    .catch(() => {});
 </script>
 </body>
 </html>
